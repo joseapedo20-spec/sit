@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planètes pour Jennifer</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Étoiles animées */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+/* Centre */
+.container {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Jupiter colorée */
+.jupiter {
+    width: 200px;
+    height: 200px;
+    background: repeating-linear-gradient(
+        #ffcc80 0px,
+        #ffb74d 20px,
+        #ff8a65 40px,
+        #ff7043 60px
+    );
+    border-radius: 50%;
+    box-shadow: 0 0 60px orange;
+    position: absolute;
+}
+
+/* Orbite pour Mars */
+.orbit {
+    width: 350px;
+    height: 350px;
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 50%;
+    position: absolute;
+    animation: rotate 12s linear infinite;
+}
+
+/* Mars rouge */
+.mars {
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c);
+    border-radius: 50%;
+    box-shadow: 0 0 30px red;
+    position: absolute;
+    top: -45px;
+    left: 130px;
+}
+
+/* Rotation animation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Texte coloré */
+.footer {
+    position: absolute;
+    bottom: 100px;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff4081, #00e5ff, #ffeb3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Bouton flashy */
+button {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4081, #7c4dff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4081;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 0 40px #ff80ab;
+}
+
+/* Message signature */
+#signatureMessage {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    color: #00ffcc;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <div class="jupiter"></div>
+    <div class="orbit">
+        <div class="mars"></div>
+    </div>
+</div>
+
+<div class="footer">
+    Voici ce que tu as demandé Jennifer
+</div>
+
+<button onclick="signer()">Signature d'acquisition des papiers de la planète</button>
+
+<div id="signatureMessage">
+    ✔ Acquisition validée. Les planètes sont officiellement à toi 🌌
+</div>
+
+<script>
+function signer() {
+    document.getElementById("signatureMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
